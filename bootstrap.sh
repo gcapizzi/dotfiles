@@ -10,7 +10,7 @@ git_ensure() {
 	fi
 }
 
-brew install direnv fd fzf git git-delta herdr neovim ripgrep starship tmux umputun/apps/revdiff
+brew install direnv fd fzf git git-delta herdr neovim ripgrep starship tmux worktrunk umputun/apps/revdiff
 
 dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 
