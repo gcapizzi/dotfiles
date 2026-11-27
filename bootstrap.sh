@@ -24,6 +24,14 @@ mkdir -p "$HOME/.config/ghostty" && ln -sf "$dir/ghostty" "$HOME/.config/ghostty
 mkdir -p "$HOME/.config/herdr" && ln -sf "$dir/herdr.toml" "$HOME/.config/herdr/config.toml"
 mkdir -p "$HOME/.config/revdiff" && ln -sf "$dir/revdiff" "$HOME/.config/revdiff/config"
 
+echo "> agent skills"
+for skills_dir in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
+	mkdir -p "$skills_dir"
+	for skill in "$dir"/skills/*/; do
+		ln -sfn "${skill%/}" "$skills_dir/$(basename "$skill")"
+	done
+done
+
 echo "> zsh plugins and completions"
 mkdir -p "$HOME/.zsh"
 
